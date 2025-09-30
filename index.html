@@ -5,17 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Power Grid Monitoring System - Ministry of Power, Govt. of India</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Use Inter font family -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
-            background-color: #f7f9fc; /* Light, official background color */
+            background-color: #f7f9fc;
         }
-        /* Custom scrollbar for professional look */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-thumb {
             background-color: #94a3b8;
@@ -24,83 +23,118 @@
         ::-webkit-scrollbar-track {
             background-color: #f1f5f9;
         }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.active {
+            max-height: 300px;
+        }
+        
+        /* Smooth transitions */
+        .view {
+            transition: opacity 0.3s ease-in-out;
+        }
     </style>
 </head>
 <body class="text-gray-800">
 
-    <!-- 1. Top Accessibility Bar (Saffron/Orange Accent) -->
-    <div class="bg-orange-500 text-white text-xs font-semibold py-1.5 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-end items-center space-x-4">
-            <a href="#" class="hover:underline opacity-90 transition duration-150">Accessibility Options</a>
-            <div class="flex space-x-2">
-                <button class="bg-white text-gray-800 px-2 py-0.5 rounded-sm hover:bg-gray-200 transition">A+</button>
-                <button class="bg-white text-gray-800 px-2 py-0.5 rounded-sm hover:bg-gray-200 transition">A-</button>
+    <!-- Top Accessibility Bar -->
+    <div class="bg-orange-500 text-white text-xs font-semibold py-2 shadow-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-wrap justify-between sm:justify-end items-center gap-2 sm:gap-4">
+            <a href="#" class="hover:underline opacity-90 transition duration-150 hidden sm:inline">Accessibility Options</a>
+            <div class="flex space-x-1 sm:space-x-2">
+                <button class="bg-white text-gray-800 px-1.5 sm:px-2 py-0.5 rounded-sm hover:bg-gray-200 transition text-xs">A+</button>
+                <button class="bg-white text-gray-800 px-1.5 sm:px-2 py-0.5 rounded-sm hover:bg-gray-200 transition text-xs">A-</button>
             </div>
-            <a href="#" class="hover:underline opacity-90 transition duration-150">हिन्दी / Hindi</a>
+            <a href="#" class="hover:underline opacity-90 transition duration-150 text-xs">हिन्दी</a>
         </div>
     </div>
 
-    <!-- 2. Main Government Header Bar -->
-    <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-10 border-b-4 border-blue-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-4">
-                <!-- Mock Emblem/Logo - Changed to a more neutral government symbol -->
-                <svg class="w-8 h-8 text-amber-300" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
-                </svg>
-                <div class="text-lg font-bold">
-                    <span class="block leading-none">Power Grid Monitoring Division</span>
-                    <span class="block text-xs font-normal opacity-80">Ministry of Power, Government of India</span>
+    <!-- Main Header -->
+    <header class="bg-blue-900 text-white shadow-xl sticky top-0 z-20 border-b-4 border-blue-700">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-amber-300 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                    </svg>
+                    <div class="text-sm sm:text-lg font-bold">
+                        <span class="block leading-tight">Power Grid Monitoring</span>
+                        <span class="block text-[10px] sm:text-xs font-normal opacity-80">Ministry of Power, GoI</span>
+                    </div>
                 </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-4 text-sm font-medium">
+                    <button onclick="setView('landing')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="landing">Home</button>
+                    <button onclick="setView('dashboard')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="dashboard">Live Dashboard</button>
+                    <button onclick="setView('history')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="history">Alert History</button>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
             </div>
-            <nav class="flex space-x-4 text-sm font-medium">
-                <button onclick="setView('landing')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="landing">Home</button>
-                <button onclick="setView('dashboard')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="dashboard">Live Dashboard</button>
-                <button onclick="setView('history')" class="py-2 px-4 rounded-md text-white hover:text-amber-300 transition duration-150" data-view="history">Alert History</button>
+            
+            <!-- Mobile Navigation -->
+            <nav id="mobileMenu" class="mobile-menu md:hidden mt-3">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <button onclick="setView('landing'); toggleMobileMenu();" class="py-2 px-4 rounded-md text-white hover:bg-blue-800 transition duration-150 text-left" data-view="landing">Home</button>
+                    <button onclick="setView('dashboard'); toggleMobileMenu();" class="py-2 px-4 rounded-md text-white hover:bg-blue-800 transition duration-150 text-left" data-view="dashboard">Live Dashboard</button>
+                    <button onclick="setView('history'); toggleMobileMenu();" class="py-2 px-4 rounded-md text-white hover:bg-blue-800 transition duration-150 text-left" data-view="history">Alert History</button>
+                </div>
             </nav>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-[70vh]">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 min-h-[70vh]">
 
-        <!-- 1. Landing Page -->
-        <section id="landing" class="view flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8 transition-opacity duration-300">
-            <div class="p-12 rounded-xl bg-white shadow-2xl max-w-3xl w-full border-t-8 border-blue-700">
-                <!-- Lightning Icon -->
-                <svg class="w-16 h-16 mx-auto mb-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        <!-- Landing Page -->
+        <section id="landing" class="view flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6 sm:space-y-8 transition-opacity duration-300">
+            <div class="p-6 sm:p-12 rounded-xl bg-white shadow-2xl max-w-3xl w-full border-t-8 border-blue-700">
+                <svg class="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
                 
-                <h1 class="text-5xl font-extrabold text-blue-900 mb-4 tracking-tight">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-blue-900 mb-4 tracking-tight">
                     INTELLIGENT POWERLINE MONITORING
                 </h1>
-                <p class="text-lg text-gray-600 mb-10">
+                <p class="text-sm sm:text-lg text-gray-600 mb-8 sm:mb-10">
                     A secure and accessible system to monitor the national grid status, ensure reliability, and facilitate prompt fault resolution.
                 </p>
 
-                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
-                    <button onclick="setView('dashboard')" class="px-8 py-3 bg-blue-700 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600 transition duration-300 transform hover:scale-[1.02]">
+                <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-6">
+                    <button onclick="setView('dashboard')" class="px-6 sm:px-8 py-3 bg-blue-700 text-white text-sm sm:text-base font-semibold rounded-lg shadow-md hover:bg-blue-600 transition duration-300 transform hover:scale-[1.02]">
                         View Live Operational Data
                     </button>
-                    <button onclick="setView('history')" class="px-8 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg shadow-md hover:bg-gray-300 transition duration-300 transform hover:scale-[1.02] border border-gray-300">
+                    <button onclick="setView('history')" class="px-6 sm:px-8 py-3 bg-gray-200 text-gray-700 text-sm sm:text-base font-semibold rounded-lg shadow-md hover:bg-gray-300 transition duration-300 transform hover:scale-[1.02] border border-gray-300">
                         Access Incident Logbook
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Dashboard Page -->
+        <!-- Dashboard Page -->
         <section id="dashboard" class="view hidden transition-opacity duration-300">
-            <h2 class="text-3xl font-bold text-blue-800 mb-2">Powerline Monitoring Dashboard</h2>
-            <p class="text-gray-500 mb-8">Real-time sensor data from critical grid nodes (Updated every 30 seconds).</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-blue-800 mb-2">Powerline Monitoring Dashboard</h2>
+            <p class="text-sm sm:text-base text-gray-500 mb-6 sm:mb-8">Real-time sensor data from critical grid nodes (Updated every 30 seconds).</p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Single Data Card (Mock Node) -->
-                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-700 transition duration-300 hover:shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xl font-bold text-red-700">NODE-0001</span>
-                        <span class="text-sm font-medium bg-red-100 text-red-700 px-3 py-1 rounded-full border border-red-300">CRITICAL ALERT</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Node Card 1 -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg border-t-4 border-red-700 transition duration-300 hover:shadow-xl">
+                    <div class="flex justify-between items-center mb-4 gap-2">
+                        <span class="text-lg sm:text-xl font-bold text-red-700">NODE-0001</span>
+                        <span class="text-[10px] sm:text-xs font-medium bg-red-100 text-red-700 px-2 py-1 rounded-full border border-red-300">CRITICAL</span>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-2 sm:space-y-3 text-sm sm:text-base">
                         <div class="flex justify-between border-b pb-1">
                             <span class="text-gray-600">Current (kA)</span>
                             <span class="font-semibold text-gray-800">4.45 kA</span>
@@ -115,20 +149,20 @@
                         </div>
                     </div>
 
-                    <button onclick="openLogModal('NODE-0001')" class="w-full mt-6 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-600 transition duration-300">
+                    <button onclick="openLogModal('NODE-0001')" class="w-full mt-4 sm:mt-6 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition duration-300">
                         View Detailed Log
                     </button>
-                    <p class="text-xs text-gray-400 mt-3 text-center">Last update: 27 March 2025, 4:00 PM IST</p>
+                    <p class="text-[10px] sm:text-xs text-gray-400 mt-3 text-center">Last update: 27 Mar 2025, 4:00 PM IST</p>
                 </div>
 
-                <!-- Placeholder Card 2 (Normal) -->
-                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-emerald-600 transition duration-300 hover:shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xl font-bold text-emerald-600">NODE-0002</span>
-                        <span class="text-sm font-medium bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full border border-emerald-300">OPERATIONAL</span>
+                <!-- Node Card 2 -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg border-t-4 border-emerald-600 transition duration-300 hover:shadow-xl">
+                    <div class="flex justify-between items-center mb-4 gap-2">
+                        <span class="text-lg sm:text-xl font-bold text-emerald-600">NODE-0002</span>
+                        <span class="text-[10px] sm:text-xs font-medium bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full border border-emerald-300">OPERATIONAL</span>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-2 sm:space-y-3 text-sm sm:text-base">
                         <div class="flex justify-between border-b pb-1">
                             <span class="text-gray-600">Current (kA)</span>
                             <span class="font-semibold text-gray-800">1.92 kA</span>
@@ -143,20 +177,20 @@
                         </div>
                     </div>
 
-                    <button onclick="openLogModal('NODE-0002')" class="w-full mt-6 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-600 transition duration-300">
+                    <button onclick="openLogModal('NODE-0002')" class="w-full mt-4 sm:mt-6 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition duration-300">
                         View Detailed Log
                     </button>
-                    <p class="text-xs text-gray-400 mt-3 text-center">Last update: 27 March 2025, 4:00 PM IST</p>
+                    <p class="text-[10px] sm:text-xs text-gray-400 mt-3 text-center">Last update: 27 Mar 2025, 4:00 PM IST</p>
                 </div>
                 
-                <!-- Placeholder Card 3 (Warning) -->
-                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-amber-500 transition duration-300 hover:shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xl font-bold text-amber-500">NODE-0003</span>
-                        <span class="text-sm font-medium bg-amber-100 text-amber-700 px-3 py-1 rounded-full border border-amber-300">WARNING</span>
+                <!-- Node Card 3 -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg border-t-4 border-amber-500 transition duration-300 hover:shadow-xl">
+                    <div class="flex justify-between items-center mb-4 gap-2">
+                        <span class="text-lg sm:text-xl font-bold text-amber-500">NODE-0003</span>
+                        <span class="text-[10px] sm:text-xs font-medium bg-amber-100 text-amber-700 px-2 py-1 rounded-full border border-amber-300">WARNING</span>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-2 sm:space-y-3 text-sm sm:text-base">
                         <div class="flex justify-between border-b pb-1">
                             <span class="text-gray-600">Current (kA)</span>
                             <span class="font-semibold text-gray-800">3.50 kA</span>
@@ -171,20 +205,20 @@
                         </div>
                     </div>
 
-                    <button onclick="openLogModal('NODE-0003')" class="w-full mt-6 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-600 transition duration-300">
+                    <button onclick="openLogModal('NODE-0003')" class="w-full mt-4 sm:mt-6 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition duration-300">
                         View Detailed Log
                     </button>
-                    <p class="text-xs text-gray-400 mt-3 text-center">Last update: 27 March 2025, 4:00 PM IST</p>
+                    <p class="text-[10px] sm:text-xs text-gray-400 mt-3 text-center">Last update: 27 Mar 2025, 4:00 PM IST</p>
                 </div>
 
-                <!-- Placeholder Card 4 (Normal) -->
-                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-emerald-600 transition duration-300 hover:shadow-xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="text-xl font-bold text-emerald-600">NODE-0004</span>
-                        <span class="text-sm font-medium bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full border border-emerald-300">OPERATIONAL</span>
+                <!-- Node Card 4 -->
+                <div class="bg-white p-4 sm:p-6 rounded-xl shadow-lg border-t-4 border-emerald-600 transition duration-300 hover:shadow-xl">
+                    <div class="flex justify-between items-center mb-4 gap-2">
+                        <span class="text-lg sm:text-xl font-bold text-emerald-600">NODE-0004</span>
+                        <span class="text-[10px] sm:text-xs font-medium bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full border border-emerald-300">OPERATIONAL</span>
                     </div>
 
-                    <div class="space-y-3">
+                    <div class="space-y-2 sm:space-y-3 text-sm sm:text-base">
                         <div class="flex justify-between border-b pb-1">
                             <span class="text-gray-600">Current (kA)</span>
                             <span class="font-semibold text-gray-800">1.88 kA</span>
@@ -199,48 +233,51 @@
                         </div>
                     </div>
 
-                    <button onclick="openLogModal('NODE-0004')" class="w-full mt-6 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-600 transition duration-300">
+                    <button onclick="openLogModal('NODE-0004')" class="w-full mt-4 sm:mt-6 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition duration-300">
                         View Detailed Log
                     </button>
-                    <p class="text-xs text-gray-400 mt-3 text-center">Last update: 27 March 2025, 4:00 PM IST</p>
+                    <p class="text-[10px] sm:text-xs text-gray-400 mt-3 text-center">Last update: 27 Mar 2025, 4:00 PM IST</p>
                 </div>
             </div>
         </section>
 
-        <!-- 3. History Page -->
+        <!-- History Page -->
         <section id="history" class="view hidden transition-opacity duration-300">
-            <div class="flex justify-between items-center mb-6 border-b pb-4">
-                <h2 class="text-3xl font-bold text-blue-800">Breakdown Alert History</h2>
-                <span class="text-lg font-medium text-gray-600">Total Alerts: 58</span>
-                <button class="px-5 py-2 bg-emerald-700 text-white font-medium rounded-lg shadow-md hover:bg-emerald-600 transition duration-300">
-                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    Export Data (CSV)
-                </button>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-4 border-b gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-blue-800">Breakdown Alert History</h2>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+                    <span class="text-sm sm:text-lg font-medium text-gray-600">Total Alerts: 58</span>
+                    <button class="px-4 sm:px-5 py-2 bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-md hover:bg-emerald-600 transition duration-300 w-full sm:w-auto">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export Data (CSV)
+                    </button>
+                </div>
             </div>
             
             <div class="bg-white rounded-xl shadow-lg overflow-x-auto border border-gray-200">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-blue-100 border-b border-blue-200">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
+                            <th scope="col" class="px-3 sm:px-6 py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
                                 S. No.
                             </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                Out Node ID
+                            <th scope="col" class="px-3 sm:px-6 py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                Out Node
                             </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                In Node ID
+                            <th scope="col" class="px-3 sm:px-6 py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                In Node
                             </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                Incident Type
+                            <th scope="col" class="px-3 sm:px-6 py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                Type
                             </th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                Date & Time (IST)
+                            <th scope="col" class="px-3 sm:px-6 py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                Date & Time
                             </th>
                         </tr>
                     </thead>
                     <tbody id="history-table-body" class="bg-white divide-y divide-gray-100">
-                        <!-- History rows will be inserted here by JavaScript -->
                     </tbody>
                 </table>
                 <div id="no-history" class="text-center py-10 text-gray-500 hidden">No breakdown history found.</div>
@@ -250,44 +287,45 @@
     </main>
 
     <!-- Modal for Detailed Log -->
-    <div id="logModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+    <div id="logModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden">
             <!-- Modal Header -->
-            <div class="bg-blue-900 text-white px-6 py-4 flex justify-between items-center">
-                <h3 class="text-2xl font-bold" id="modalNodeTitle">Node Detailed Log</h3>
+            <div class="bg-blue-900 text-white px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center">
+                <h3 class="text-lg sm:text-2xl font-bold" id="modalNodeTitle">Node Detailed Log</h3>
                 <button onclick="closeModal()" class="text-white hover:text-amber-300 transition duration-150">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
                 </button>
             </div>
             
             <!-- Modal Content -->
-            <div class="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
+            <div class="p-3 sm:p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
                 <div class="bg-white rounded-xl shadow-lg overflow-x-auto border border-gray-200">
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-blue-100 border-b border-blue-200">
                             <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                    Timestamp (IST)
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                    Timestamp
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                    Current (kA)
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                    Current
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                    Voltage (kV)
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                    Voltage
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                    Relay Status
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                    Relay
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
-                                    Temperature (°C)
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                    Temp
                                 </th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-blue-800 uppercase tracking-wider">
+                                <th scope="col" class="px-3 sm:px-6 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-bold text-blue-800 uppercase tracking-wider">
                                     Status
                                 </th>
                             </tr>
                         </thead>
                         <tbody id="log-table-body" class="bg-white divide-y divide-gray-100">
-                            <!-- Log rows will be inserted here by JavaScript -->
                         </tbody>
                     </table>
                 </div>
@@ -295,23 +333,22 @@
         </div>
     </div>
 
-    <!-- 4. Footer -->
+    <!-- Footer -->
     <footer class="bg-gray-100 border-t border-gray-300 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm text-gray-600">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 text-xs sm:text-sm text-gray-600">
             <div class="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
-                <p>&copy; 2025 Power Grid Monitoring Division, Ministry of Power, GoI. All Rights Reserved.</p>
-                <div class="flex space-x-4">
+                <p class="text-center md:text-left">&copy; 2025 Power Grid Monitoring Division, Ministry of Power, GoI. All Rights Reserved.</p>
+                <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
                     <a href="#" class="hover:text-blue-700">Terms & Conditions</a>
                     <a href="#" class="hover:text-blue-700">Privacy Policy</a>
                     <a href="#" class="hover:text-blue-700">Sitemap</a>
                 </div>
             </div>
-            <p class="mt-4 text-xs text-center text-gray-500">Designed and Developed for Smart India Hackathon.</p>
+            <p class="mt-4 text-[10px] sm:text-xs text-center text-gray-500">Designed and Developed for Smart India Hackathon.</p>
         </div>
     </footer>
 
     <script>
-        // Mock data for the history table
         const historyData = [
             { id: 1, outNode: 'NGD-0001', inNode: 'NGD-0005', issueId: 1, dateTime: '21 Sept 2025, 1:57 pm' },
             { id: 2, outNode: 'NGD-0003', inNode: 'NGD-0001', issueId: 1, dateTime: '21 Sept 2025, 1:57 pm' },
@@ -323,7 +360,6 @@
             { id: 8, outNode: 'NGD-0005', inNode: 'NGD-0002', issueId: 3, dateTime: '18 Sept 2025, 8:45 am' },
         ];
 
-        // Mock detailed log data for each node
         const nodeLogData = {
             'NODE-0001': [
                 { timestamp: '27 Mar 2025, 4:00 PM', current: '4.45', voltage: '132.5', relay: 'TRIP/OFF', temp: '85.2', status: 'CRITICAL' },
@@ -361,10 +397,11 @@
 
         let currentView = 'landing';
 
-        /**
-         * Switches the active view/section on the page.
-         * @param {string} viewId - The ID of the section to show ('landing', 'dashboard', 'history').
-         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
         function setView(viewId) {
             currentView = viewId;
             const views = document.querySelectorAll('.view');
@@ -376,13 +413,12 @@
             const activeView = document.getElementById(viewId);
             if (activeView) {
                 activeView.classList.remove('hidden');
-                setTimeout(() => activeView.classList.add('opacity-100'), 10); // Simple transition effect
+                setTimeout(() => activeView.classList.add('opacity-100'), 10);
             }
 
-            // Update header navigation active state: Use text color to highlight active link
             document.querySelectorAll('nav button').forEach(button => {
                 if (button.getAttribute('data-view') === viewId) {
-                    button.classList.add('text-amber-300', 'bg-blue-700/50'); // Highlight with text color and subtle background
+                    button.classList.add('text-amber-300', 'bg-blue-700/50');
                     button.classList.remove('text-white');
                 } else {
                     button.classList.remove('text-amber-300', 'bg-blue-700/50');
@@ -391,28 +427,20 @@
             });
         }
 
-        /**
-         * Opens the detailed log modal for a specific node
-         * @param {string} nodeId - The node ID to display logs for
-         */
         function openLogModal(nodeId) {
             const modal = document.getElementById('logModal');
             const modalTitle = document.getElementById('modalNodeTitle');
             const tableBody = document.getElementById('log-table-body');
             
             modalTitle.textContent = `${nodeId} - Detailed Sensor Log`;
-            
-            // Clear existing table content
             tableBody.innerHTML = '';
             
-            // Get log data for this node
             const logs = nodeLogData[nodeId] || [];
             
             logs.forEach(log => {
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-blue-50 transition-colors duration-150';
                 
-                // Determine status badge styling
                 let statusClasses = '';
                 if (log.status === 'CRITICAL') {
                     statusClasses = 'bg-red-100 text-red-800 border-red-300';
@@ -423,13 +451,13 @@
                 }
                 
                 tr.innerHTML = `
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${log.timestamp}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${log.current} kA</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${log.voltage} kV</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">${log.relay}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${log.temp}°C</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
-                        <span class="inline-flex px-3 py-1 text-xs font-semibold leading-5 ${statusClasses} rounded-full border">
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700">${log.timestamp}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm font-medium text-gray-900">${log.current} kA</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm font-medium text-gray-900">${log.voltage} kV</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700 font-medium">${log.relay}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700">${log.temp}°C</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-center">
+                        <span class="inline-flex px-2 py-0.5 text-[10px] sm:text-xs font-semibold leading-5 ${statusClasses} rounded-full border">
                             ${log.status}
                         </span>
                     </td>
@@ -437,21 +465,14 @@
                 tableBody.appendChild(tr);
             });
             
-            // Show modal
             modal.classList.remove('hidden');
         }
 
-        /**
-         * Closes the detailed log modal
-         */
         function closeModal() {
             const modal = document.getElementById('logModal');
             modal.classList.add('hidden');
         }
 
-        /**
-         * Renders the history data into the table.
-         */
         function renderHistoryTable() {
             const tableBody = document.getElementById('history-table-body');
             tableBody.innerHTML = '';
@@ -462,7 +483,6 @@
             }
 
             historyData.forEach(row => {
-                // Map issueId to a description for a more formal look
                 let issueDescription = '';
                 let issueClasses = '';
                 if (row.issueId === 1) {
@@ -480,33 +500,30 @@
                 tr.className = 'hover:bg-blue-50 transition-colors duration-150';
 
                 tr.innerHTML = `
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${row.id}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">${row.outNode}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">${row.inNode}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-center">
-                        <span class="inline-flex px-3 py-1 text-xs font-semibold leading-5 ${issueClasses} rounded-full border border-current">
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm font-medium text-gray-900">${row.id}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700 font-medium">${row.outNode}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700 font-medium">${row.inNode}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-center">
+                        <span class="inline-flex px-2 py-0.5 text-[10px] sm:text-xs font-semibold leading-5 ${issueClasses} rounded-full border border-current">
                             ${issueDescription}
                         </span>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${row.dateTime}</td>
+                    <td class="px-3 sm:px-6 py-3 sm:py-4 text-[10px] sm:text-sm text-gray-700">${row.dateTime}</td>
                 `;
                 tableBody.appendChild(tr);
             });
         }
 
-        // Initialize the app
         window.onload = () => {
             renderHistoryTable();
-            setView('landing'); // Start on the landing page
+            setView('landing');
             
-            // Close modal on Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeModal();
                 }
             });
             
-            // Close modal when clicking outside
             document.getElementById('logModal').addEventListener('click', (e) => {
                 if (e.target.id === 'logModal') {
                     closeModal();
